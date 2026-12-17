@@ -1,0 +1,5 @@
+numpy
+pandas
+scikit-learn
+pyarrow>=16
+torch>=2.6

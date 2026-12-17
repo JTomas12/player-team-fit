@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="264" viewBox="0 0 900 264" role="img" aria-label="Simulated season expected point changes for three replacements">
+<rect width="900" height="264" fill="#112639" rx="14"/>
+<g font-family="Arial, sans-serif" fill="#f3f8fa">
+<text x="30" y="38" font-size="21" font-weight="bold">Change in simulated season points</text>
+<text x="870" y="38" text-anchor="end" fill="#acc6d7" font-size="14">34 fixtures per scenario</text>
+<g stroke="#365064"><path d="M253 61V216 M513 61V216 M643 61V216 M773 61V216"/></g>
+<path stroke="#aac5d5" d="M383 58V216"/>
+<g fill="#acc6d7" font-size="14" text-anchor="middle">
+<text x="253" y="238">−1</text><text x="383" y="238">0</text><text x="513" y="238">+1</text><text x="643" y="238">+2</text><text x="773" y="238">+3</text></g>
+<g font-size="17"><text x="30" y="91">Gyökeres · Sporting CP</text><text x="30" y="143">Vinícius Jr. · Porto</text><text x="30" y="195">Ugarte · Benfica</text></g>
+<path fill="#51d2b3" d="M383 72h435.955v27H383z M383 124h273.065v27H383z"/><path fill="#ffb170" d="M330.61 176H383v27h-52.39z"/>
+<g font-size="16" font-weight="bold"><text x="827" y="91">+3.35</text><text x="668" y="143">+2.10</text><text x="320" y="195" text-anchor="end">−0.40</text></g></g></svg>
