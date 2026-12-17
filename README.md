@@ -2,13 +2,17 @@
 
 **João Tomás Teixeira · MSc in Informatics and Computing Engineering · FEUP · 2026**
 
-What happens to a team's playing style when it replaces a player? What happens to its expected points? I investigated these questions using an event prediction model, team-specific low-rank adapters and mirrored match simulations.
+[Explore the dissertation figures](docs/figures.md) · [Run the pipeline](docs/run.md) · [Review the methods](docs/methods.md)
 
-For Sporting CP, the simulated replacement of Paulinho with Viktor Gyökeres barely changed the incoming player's similarity to the team compared with the outgoing player's. Yet simulated season points rose from **70.25 to 73.60**. A shortlist built on similarity alone could miss that distinction.
+**Would a new striker preserve Sporting CP’s style and still improve its attack?** In a simulated swap of Viktor Gyökeres for Paulinho, the two players scored almost identically on similarity to Sporting’s profile. Yet the team took more shots per pass and its simulated season total rose from **70.25 to 73.60 expected points**.
+
+I used football event data to build 20-dimensional player profiles, trained a shared neural event model and adapted it to 18 Liga Portugal clubs with LoRA. Simulating the same fixtures before and after a replacement let me compare performance with changes in playing style.
+
+<p align="center"><img src="docs/figures/6.12.png" width="620" alt="Sporting CP radar with higher shot rate and shots per pass in the simulated Gyökeres scenario"></p>
+
+*Dissertation figure 6.12. Blue represents Sporting’s baseline, indexed to 100. Orange shows the simulated team with Gyökeres.*
 
 ## Research results
-
-![Changes in expected points for the three simulated scenarios](docs/scenarios.svg)
 
 | Incoming player | Replacing | Team identity similarity | Δ xPts | Δ goals scored | Δ goals conceded |
 |---|---|---:|---:|---:|---:|
@@ -19,6 +23,12 @@ For Sporting CP, the simulated replacement of Paulinho with Viktor Gyökeres bar
 These are counterfactual differences from paired 34-fixture season summaries. Team identity similarity is the cosine between the original and modified team profiles. The Benfica scenario preserved the team profile most closely. These estimates do not establish causal effects or predict the success of a signing. Small changes may reflect simulation noise.
 
 **LoRA reduced mean validation cross-entropy from 1.6448 to 1.6252 across 18 clubs.** All improved within the same season, although predicted points remained compressed toward the league average. Each adapter trained 34,336 parameters. [Methods, evidence and limitations](docs/methods.md)
+
+| Better event prediction across 18 clubs | Season points still cluster toward the mean |
+|---|---|
+| ![Figure 6.1. Every team had lower validation cross-entropy after adaptation.](docs/figures/6.1.png) | ![Figure 6.2. Both models underestimated the strongest clubs.](docs/figures/6.2.png) |
+
+[Explore all 11 figures, including team projections, pitch locations and learning curves](docs/figures.md)
 
 ## Run the complete pipeline on CPU
 
@@ -51,4 +61,4 @@ For the quick profile-only example, run `python demo.py`. For match simulation, 
 
 João Tomás Teixeira. *Efficient Fine-Tuning of Large Events Models for Player-Team Fit Estimation in Soccer Analytics*. FEUP, June 2026, working version.
 
-The event vocabulary and modelling approach build on the Large Events Model work of Tiago Mendes-Neves, Luís Meireles and João Mendes-Moreira. See [Towards a foundation large events model for soccer](https://doi.org/10.1007/s10994-024-06606-y). The tokenizer and neural model code are adapted from the research implementation used in the dissertation.
+The event vocabulary and modelling approach build on the Large Events Model work of Tiago Mendes-Neves, Luís Meireles and João Mendes-Moreira. See [Towards a foundation large events model for soccer](https://doi.org/10.1007/s10994-024-06606-y). The tokenizer and neural model code adapt the [upstream LEM implementation](https://github.com/nvsclub/LargeEventsModel). See [source credits and modifications](NOTICE.md).

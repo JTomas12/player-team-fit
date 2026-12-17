@@ -19,3 +19,12 @@ train_events/
 fine_tuning/train_lora_events/
 .ruff_cache/
 *.zip
+*.csv
+!examples/profiles.csv
+*.parquet
+*.ckpt
+*.safetensors
+*.pdf
+.ipynb_checkpoints/
+.DS_Store
+.vscode/

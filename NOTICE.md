@@ -1,0 +1,7 @@
+# Sources and modifications
+
+The [LargeEventsModel repository](https://github.com/nvsclub/LargeEventsModel) credits Tiago Mendes-Neves, Luís Meireles and João Mendes-Moreira. Its README identifies the GNU Affero General Public License (AGPL). The version of the README included in the thesis workspace does not specify a licence version.
+
+The research uses the event vocabulary, tokenization and neural modelling approach from the LEM implementation. The portfolio adaptation, prepared on 17 December 2026, isolates the event tokenizer and embedding-conditioned network in player_team_fit/model.py, specifies the 93 inputs used by the saved checkpoint, and integrates team adapters, mirrored fixture simulation and transfer analysis.
+
+The figures in docs/figures are extracted from João Tomás Teixeira’s FEUP dissertation working version dated 30 June 2026. The example player profiles and generated events are fictional. Original match events and pretrained weights are excluded.
