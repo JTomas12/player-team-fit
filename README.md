@@ -62,3 +62,13 @@ For the quick profile-only example, run `python demo.py`. For match simulation, 
 João Tomás Teixeira. *Efficient Fine-Tuning of Large Events Models for Player-Team Fit Estimation in Soccer Analytics*. FEUP, June 2026, working version.
 
 The event vocabulary and modelling approach build on the Large Events Model work of Tiago Mendes-Neves, Luís Meireles and João Mendes-Moreira. See [Towards a foundation large events model for soccer](https://doi.org/10.1007/s10994-024-06606-y). The tokenizer and neural model code adapt the [upstream LEM implementation](https://github.com/nvsclub/LargeEventsModel). See [source credits and modifications](NOTICE.md).
+
+## Software licence
+
+The modified software is released under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). See [NOTICE.md](NOTICE.md) for attribution and dated modifications. No warranty is provided.
+
+## Data availability
+
+The [six sample player profiles](examples/profiles.csv) are fictional. A fixed-seed generator in [demo.py](demo.py) creates their statistics independently of the research data. The profile demo reads this CSV and regenerates a local copy if it is missing. The full training demo generates synthetic events locally with `python pipeline.py --synthetic --run runs/demo`.
+
+Original match events, real player profiles, research embeddings, adapters and model weights are excluded. The examples demonstrate the workflow. Reproducing the figures and results in the dissertation requires authorized access to the original inputs.

@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
-from demo import run
+from demo import generate_profiles, run
 from player_team_fit.transfer import simulate_transfer, unique_match
 
 
@@ -22,6 +22,12 @@ class DemoTests(unittest.TestCase):
         cls.players = pd.read_csv(cls.folder / "players.csv")
         cls.teams = pd.read_csv(cls.folder / "teams.csv")
         cls.result = pd.read_csv(cls.folder / "transfer.csv").iloc[0]
+
+    def test_published_sample_matches_synthetic_generator(self):
+        sample = Path(__file__).resolve().parents[1] / "examples" / "profiles.csv"
+        generated = self.folder / "generated.csv"
+        generate_profiles(generated)
+        self.assertEqual(sample.read_text(encoding="utf-8"), generated.read_text(encoding="utf-8"))
 
     def test_features(self):
         matrix = self.players.filter(regex="^emb_")

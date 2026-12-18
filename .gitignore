@@ -20,7 +20,7 @@ fine_tuning/train_lora_events/
 .ruff_cache/
 *.zip
 *.csv
-!examples/profiles.csv
+!/examples/profiles.csv
 *.parquet
 *.ckpt
 *.safetensors
@@ -28,3 +28,14 @@ fine_tuning/train_lora_events/
 .ipynb_checkpoints/
 .DS_Store
 .vscode/
+*.json
+*.jsonl
+*.gz
+*.npy
+*.npz
+*.h5
+*.joblib
+*.xlsx
+*.tsv
+*.sqlite
+*.ipynb
